@@ -1,0 +1,193 @@
+---
+import { Image } from 'astro:assets';
+import { GITHUB_PROFILE, projects } from '../data/projects';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+const [steward, showrunner] = projects;
+---
+
+<section id="top" class="container hero">
+  <div class="copy">
+    <p class="eyebrow">{s.hero.eyebrow}</p>
+    <h1>{s.hero.title}</h1>
+    <p class="lead">{s.hero.lead}</p>
+    <div class="actions">
+      <a class="btn btn--accent" href="#projects">{s.hero.primary}</a>
+      <a class="btn" href={GITHUB_PROFILE}>{s.hero.secondary}</a>
+    </div>
+  </div>
+
+  <div class="collage">
+    <svg class="corner tl" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round"><path d="M4 40V12a8 8 0 0 1 8-8h28" stroke="#5ea2ed"></path></svg>
+    <svg class="corner tr" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round"><path d="M24 4h28a8 8 0 0 1 8 8v28" stroke="#ef8448"></path></svg>
+    <svg class="corner br" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round"><path d="M60 24v28a8 8 0 0 1-8 8H24" stroke="#de80c0"></path></svg>
+    <svg class="corner bl" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round"><path d="M40 60H12a8 8 0 0 1-8-8V24" stroke="#57bfaf"></path></svg>
+    {
+      steward && (
+        <Image
+          class="shot main"
+          src={steward.heroImage}
+          alt={s.projects.items.steward.heroImageAlt}
+          widths={[480, 720, 960, 1280]}
+          sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1100px) calc(100vw - 120px), 560px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )
+    }
+    {
+      showrunner && (
+        <Image
+          class="shot overlay"
+          src={showrunner.heroImage}
+          alt={s.projects.items.showrunner.heroImageAlt}
+          widths={[320, 480, 720]}
+          sizes="(max-width: 760px) 60vw, (max-width: 1100px) 58vw, 330px"
+          loading="eager"
+        />
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px;
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+
+  .copy {
+    flex: 1 1 440px;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin: 0 0 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0 0 24px;
+    font-size: clamp(40px, 5.2vw, 68px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+
+  .lead {
+    margin: 0 0 36px;
+    max-width: 520px;
+    font-size: 19px;
+    color: var(--text-2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .collage {
+    flex: 1 1 480px;
+    min-width: 0;
+    position: relative;
+    padding: 28px;
+  }
+
+  .corner {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+  }
+
+  .tl { left: 0; top: 0; }
+  .tr { right: 0; top: 0; }
+  .br { right: 0; bottom: 0; }
+  .bl { left: 0; bottom: 0; }
+
+  .shot {
+    display: block;
+    border: 1px solid var(--border);
+  }
+
+  .main {
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  .overlay {
+    position: relative;
+    width: 58%;
+    margin: -22% 0 0 auto;
+    border-radius: 12px;
+    border-color: var(--border-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      gap: 40px;
+      padding-top: 40px;
+      padding-bottom: 56px;
+    }
+
+    .copy {
+      flex-basis: 100%;
+    }
+
+    .eyebrow {
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      line-height: 1.06;
+    }
+
+    .lead {
+      margin-bottom: 28px;
+      font-size: 17px;
+    }
+
+    .actions {
+      flex-direction: column;
+    }
+
+    .collage {
+      flex-basis: 100%;
+      padding: 16px;
+    }
+
+    .corner {
+      width: 40px;
+      height: 40px;
+      stroke-width: 6;
+    }
+
+    .main {
+      border-radius: 10px;
+    }
+
+    .overlay {
+      width: 62%;
+      margin-top: -18%;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+  }
+</style>

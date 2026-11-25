@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+import { t, type Locale } from '../i18n';
+import { latestVersion } from '../lib/github';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Principles from './Principles.astro';
+import ProjectCard from './ProjectCard.astro';
+import Support from './Support.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+const versions = await Promise.all(projects.map((p) => latestVersion(p)));
+---
+
+<Base locale={locale}>
+  <Header locale={locale} />
+  <main>
+    <Hero locale={locale} />
+
+    <section id="projects" class="container projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">{s.projects.title}</h2>
+      <p class="projects-lead">{s.projects.lead}</p>
+      <div class="cards">
+        {
+          projects.map((p, i) => (
+            <ProjectCard locale={locale} project={p} version={versions[i] ?? p.fallbackVersion} reverse={i % 2 === 1} />
+          ))
+        }
+      </div>
+    </section>
+
+    <Principles locale={locale} />
+    <Support locale={locale} />
+    <Contact locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</Base>
+
+<style>
+  .projects {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .section-title {
+    margin-bottom: 8px;
+  }
+
+  .projects-lead {
+    margin: 0 0 48px;
+    color: var(--muted);
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  @media (max-width: 760px) {
+    .projects {
+      padding-top: 24px;
+      padding-bottom: 16px;
+    }
+
+    .section-title {
+      margin-bottom: 6px;
+    }
+
+    .projects-lead {
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    .cards {
+      gap: 20px;
+    }
+  }
+</style>

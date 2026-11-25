@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { defaultLocale, homePath, t } from '../i18n';
+
+// GitHub Pages serves one 404 page for every address, so it is in English.
+const locale = defaultLocale;
+const s = t(locale);
+const home = homePath(locale);
+---
+
+<Base locale={locale} title={`${s.notFound.title} — Ivamic`} alternates={false} noindex>
+  <Header locale={locale} base={home} />
+  <main class="container not-found">
+    <p class="code">404</p>
+    <h1>{s.notFound.title}</h1>
+    <p>{s.notFound.text}</p>
+    <a class="btn btn--accent" href={home}>{s.notFound.home}</a>
+  </main>
+  <Footer locale={locale} />
+</Base>
+
+<style>
+  .not-found {
+    padding-top: 96px;
+    padding-bottom: 128px;
+  }
+
+  .code {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0 0 32px;
+    color: var(--text-2);
+  }
+</style>

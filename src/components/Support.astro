@@ -1,0 +1,253 @@
+---
+import { wallets } from '../data/wallets';
+import { fill, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+---
+
+<section id="support" class="container support" aria-labelledby="support-title">
+  <div class="text">
+    <h2 id="support-title" class="section-title">{s.support.title}</h2>
+    <p>{s.support.text}</p>
+    <p>{s.support.textOther}</p>
+  </div>
+
+  <div class="table">
+    <ul aria-label={s.support.tableLabel}>
+      {
+        wallets.map((w) => {
+          const label = s.support.wallets[w.id];
+          return (
+            <li class="row">
+              <div class="name">
+                <strong>{label.currency}</strong>
+                <span>{label.network}</span>
+              </div>
+              <code>{w.address}</code>
+              <button
+                class="copy"
+                type="button"
+                data-address={w.address}
+                data-copy={s.support.copy}
+                data-copied={s.support.copied}
+                aria-label={fill(s.support.copyAria, { network: label.network })}
+              >
+                {s.support.copy}
+              </button>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <p class="warning">{s.support.warning}</p>
+    <p class="visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+  </div>
+</section>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  const timers = new WeakMap<HTMLButtonElement, number>();
+
+  document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const { address = '', copy = 'Copy', copied = 'Copied' } = button.dataset;
+      try {
+        await navigator.clipboard.writeText(address);
+      } catch {
+        // No clipboard access (old browser, insecure context): select the address instead.
+        const code = button.parentElement?.querySelector('code');
+        const selection = window.getSelection();
+        if (code && selection) {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        return;
+      }
+      button.textContent = copied;
+      button.classList.add('is-done');
+      if (status) status.textContent = copied;
+      window.clearTimeout(timers.get(button));
+      timers.set(
+        button,
+        window.setTimeout(() => {
+          button.textContent = copy;
+          button.classList.remove('is-done');
+          if (status) status.textContent = '';
+        }, 2000),
+      );
+    });
+  });
+</script>
+
+<style>
+  .support {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .text {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+
+  .section-title {
+    margin-bottom: 16px;
+  }
+
+  .text p {
+    margin: 0 0 16px;
+    color: var(--text-2);
+  }
+
+  .text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .table {
+    flex: 2 1 560px;
+    min-width: 0;
+    border: 1px solid var(--border-weak);
+    border-radius: 20px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-weak);
+  }
+
+  .name {
+    flex: 0 0 200px;
+    min-width: 0;
+  }
+
+  .name strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .name span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  code {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--code);
+    word-break: break-all;
+    user-select: all;
+  }
+
+  /* Without JavaScript the button would do nothing: the address stays selectable instead. */
+  .copy {
+    display: none;
+    min-width: 96px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  :global(html.js) .copy {
+    display: inline-block;
+  }
+
+  .copy:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .copy.is-done {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .warning {
+    margin: 0;
+    padding: 16px 24px;
+    font-size: 14px;
+    color: var(--warning);
+  }
+
+  @media (max-width: 760px) {
+    .support {
+      gap: 24px;
+      padding-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .section-title {
+      margin-bottom: 12px;
+    }
+
+    .text p {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .table {
+      flex-basis: 100%;
+      border-radius: 18px;
+    }
+
+    .row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 16px 18px;
+    }
+
+    .name {
+      flex-basis: auto;
+    }
+
+    .name span {
+      font-size: 13px;
+    }
+
+    code {
+      flex-basis: auto;
+      font-size: 13px;
+    }
+
+    .copy {
+      align-self: flex-start;
+      padding: 0 18px;
+    }
+
+    .warning {
+      padding: 14px 18px;
+      font-size: 13px;
+    }
+  }
+</style>

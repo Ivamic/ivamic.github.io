@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Landing from '../../components/Landing.astro';
+import { defaultLocale, isLocale, locales } from '../../i18n';
+
+export const getStaticPaths = (() =>
+  locales
+    .filter((l) => l !== defaultLocale)
+    .map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.params;
+if (!isLocale(lang)) throw new Error(`Unknown locale: ${String(lang)}`);
+---
+
+<Landing locale={lang} />

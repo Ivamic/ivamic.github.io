@@ -1,0 +1,20 @@
+# Private: notes, design sources and instructions for Claude
+_dev/
+CLAUDE.md
+.claude/
+
+# Secrets
+.env
+.env.*
+
+# Dependencies and build output (the site is built by GitHub Actions)
+node_modules/
+dist/
+.astro/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

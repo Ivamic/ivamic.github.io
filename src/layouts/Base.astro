@@ -1,0 +1,71 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '../styles/global.css';
+
+import { defaultLocale, homePath, locales, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** Alternate language versions exist only for the home page. */
+  alternates?: boolean;
+  noindex?: boolean;
+}
+
+const { locale, title, description, alternates = true, noindex = false } = Astro.props;
+const s = t(locale);
+const pageTitle = title ?? s.meta.title;
+const pageDescription = description ?? s.meta.description;
+const site = Astro.site ?? new URL('https://ivamic.github.io');
+const canonical = new URL(homePath(locale), site).href;
+const ogLocale: Record<Locale, string> = {
+  en: 'en_US',
+  de: 'de_DE',
+  fr: 'fr_FR',
+  it: 'it_IT',
+  ru: 'ru_RU',
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0e0f12" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      alternates &&
+        locales.map((l) => (
+          <link rel="alternate" hreflang={l} href={new URL(homePath(l), site).href} />
+        ))
+    }
+    {
+      alternates && (
+        <link rel="alternate" hreflang="x-default" href={new URL(homePath(defaultLocale), site).href} />
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ivamic" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
