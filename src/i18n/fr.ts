@@ -22,28 +22,30 @@ export const fr: Strings = {
   hero: {
     eyebrow: 'Open source · Auto-hébergé · Pour Immich',
     title: 'Chaque souvenir à sa place\u00a0— et à portée de main.',
-    lead: 'Des applications compagnons pour Immich : l’une remet vos photos sur la carte, l’autre amène vos vidéos personnelles sur la télévision, pour toute la famille. Elles tournent sur votre propre serveur — vos photos ne le quittent jamais.',
+    lead: 'Des applications compagnons pour Immich : l’une remet vos photos sur la carte, l’autre amène vos vidéos personnelles sur la télévision, pour toute la famille. Elles tournent sur votre propre matériel — vos photos ne sont jamais envoyées à des services extérieurs.',
     primary: 'Voir les projets',
     secondary: 'Suivre sur GitHub',
   },
   projects: {
     title: 'Projets',
-    lead: 'Deux applications indépendantes. Installez-en une, ou les deux, à côté d’Immich avec Docker Compose.',
+    lead: 'Deux applications indépendantes. Installez-en une, ou les deux, à côté d’Immich 3 ou 4 avec Docker Compose.',
     latestRelease: 'Dernière version',
     viewOnGithub: 'Voir sur GitHub',
     install: 'Installer',
     items: {
       steward: {
         tagline:
-          'Remettez vos photos sans GPS sur la carte — plusieurs indices indépendants, une seule carte, à vous de choisir.',
+          'Découvrez où ont été prises vos photos sans GPS. Steward propose le lieu, vous le confirmez, Immich reçoit la position.',
         features: [
           { title: 'Voisines dans le temps', text: 'Le trajet entre les photos prises juste avant et juste après.' },
           { title: 'GeoCLIP', text: 'Géolocalisation dans le monde entier par un réseau de neurones, sur CPU ou GPU.' },
           { title: 'Photos similaires', text: 'Le même endroit dans votre propre bibliothèque, sous un autre angle ou en une autre saison.' },
-          { title: 'Comparaison des détails', text: 'Les suggestions confirmées étaient justes à 1 km près 95 fois sur 100.' },
+          { title: 'Comparaison des détails', text: 'Dans la photothèque familiale de l’auteur, les suggestions confirmées étaient justes à moins de 1 km 95 fois sur 100.' },
+          { title: 'Traces GPS (bêta)', text: 'Où se trouvait un enregistreur, une montre ou un téléphone à ce moment : GPX, KML, Google Timeline et d’autres.' },
+          { title: 'Le Jour (bêta)', text: 'Les photos de tous vos appareils sur une seule carte et une seule échelle de temps, même si une horloge était fausse.' },
         ],
         imageAlt:
-          'GeoCLIP et les voisines dans le temps sur une même carte satellite : une zone, le trajet entre les photos, une carte de chaleur',
+          'Les photos similaires, GeoCLIP et les voisines dans le temps sur une même carte satellite : des zones, le trajet entre les photos, une carte de chaleur',
         heroImageAlt:
           'Steward : des photos similaires du même endroit, confirmées par la comparaison des détails, sur une carte satellite',
       },
@@ -53,7 +55,7 @@ export const fr: Strings = {
         features: [
           { title: 'Album = série', text: 'Partagez un album dans Immich, et il apparaît sur la télévision.' },
           { title: 'Ses propres affiches', text: 'Dessinées à partir d’images des vidéos, en neuf styles, visages en vue.' },
-          { title: 'Diaporamas des photos', text: 'Une vidéo par année, en musique, les photos changent en rythme.' },
+          { title: 'Diaporamas des photos', text: 'Les meilleures photos de chaque année en musique : elles changent avec elle, les horizons penchés sont redressés.' },
           { title: 'Les personnes d’Immich', text: 'Visages et noms, tenus à l’écart de votre filmothèque.' },
         ],
         imageAlt: 'Un même album dessiné dans chacun des neuf styles d’image',
@@ -66,11 +68,11 @@ export const fr: Strings = {
     items: [
       {
         title: 'Le local d’abord',
-        text: 'Tout tourne sur votre matériel. Ce qui enverrait une photo à l’extérieur ne s’exécute que si vous le demandez.',
+        text: 'Les réseaux de neurones tournent sur vos propres ordinateurs, et vos photos ne sont jamais envoyées à des services extérieurs.',
       },
       {
         title: 'Vous gardez la main',
-        text: 'Rien n’est écrit dans Immich sans votre confirmation, et chaque changement peut être annulé.',
+        text: 'Aucun lieu n’est écrit dans Immich avant que vous le confirmiez, et chaque lieu écrit peut être annulé.',
       },
       {
         title: 'Aucune copie',

@@ -17,8 +17,8 @@ export interface Project {
   logo: string;
   license: string;
   languages: string;
-  /** Accent color of each of the four features, in the same order as the texts. */
-  featureAccents: readonly [Accent, Accent, Accent, Accent];
+  /** Accent color of each feature, in the same order as the texts. */
+  featureAccents: readonly Accent[];
   heroImage: ImageMetadata;
   image: ImageMetadata;
 }
@@ -29,11 +29,11 @@ export const projects: readonly Project[] = [
     name: 'Steward for Immich',
     owner: 'Ivamic',
     repo: 'immich-steward',
-    fallbackVersion: 'v0.14.0',
+    fallbackVersion: 'v0.20.0',
     logo: '/images/steward-logo.svg',
     license: 'AGPL-3.0',
     languages: 'en, de, fr, it, ru',
-    featureAccents: ['blue', 'orange', 'pink', 'teal'],
+    featureAccents: ['blue', 'orange', 'pink', 'teal', 'orange', 'blue'],
     heroImage: stewardHero,
     image: stewardShot,
   },
@@ -42,7 +42,7 @@ export const projects: readonly Project[] = [
     name: 'Showrunner for Immich',
     owner: 'Ivamic',
     repo: 'immich-showrunner',
-    fallbackVersion: 'v0.4.1',
+    fallbackVersion: 'v0.7.1',
     logo: '/images/showrunner-logo.svg',
     license: 'AGPL-3.0',
     languages: 'en, de, fr, it, ru',

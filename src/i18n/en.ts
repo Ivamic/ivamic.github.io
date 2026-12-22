@@ -21,28 +21,30 @@ export const en: Strings = {
   hero: {
     eyebrow: 'Open source · Self-hosted · For Immich',
     title: 'Every memory in its place\u00a0— and within reach.',
-    lead: 'Companion apps for Immich: one puts your photos back on the map, the other brings your home videos to the TV for the whole family. They run on your own server — your photos never leave it.',
+    lead: 'Companion apps for Immich: one puts your photos back on the map, the other brings your home videos to the TV for the whole family. They run on your own hardware — your photos are never sent to outside services.',
     primary: 'See the projects',
     secondary: 'Follow on GitHub',
   },
   projects: {
     title: 'Projects',
-    lead: 'Two independent apps. Install one, or both, next to Immich with Docker Compose.',
+    lead: 'Two independent apps. Install one, or both, next to Immich 3 or 4 with Docker Compose.',
     latestRelease: 'Latest release',
     viewOnGithub: 'View on GitHub',
     install: 'Install',
     items: {
       steward: {
         tagline:
-          'Put your photos without GPS back on the map — several independent clues, one map, your pick.',
+          'Find out where your photos without GPS were taken. Steward suggests the place, you confirm it, Immich gets the location.',
         features: [
           { title: 'Time neighbors', text: 'The route between photos taken just before and after.' },
           { title: 'GeoCLIP', text: 'Worldwide geolocation by a neural network, on CPU or GPU.' },
           { title: 'Similar photos', text: 'The same place in your own library, another angle or season.' },
-          { title: 'Matching details', text: 'Confirmed suggestions were right within 1 km 95 times out of 100.' },
+          { title: 'Matching details', text: 'On the author’s family library, confirmed suggestions were right within 1 km 95 times out of 100.' },
+          { title: 'GPS tracks (beta)', text: 'Where a logger, watch or phone was at that time: GPX, KML, Google Timeline and more.' },
+          { title: 'The Day (beta)', text: 'The photos of all your cameras on one map and one time scale, even if a clock was wrong.' },
         ],
         imageAlt:
-          'GeoCLIP and time neighbors on one satellite map: an area, the route between photos, a heat map',
+          'Similar photos, GeoCLIP and time neighbors on one satellite map: areas, the route between photos, a heat map',
         heroImageAlt:
           'Steward: similar photos of the same place, confirmed by matching details, on a satellite map',
       },
@@ -52,7 +54,7 @@ export const en: Strings = {
         features: [
           { title: 'Album = show', text: 'Share an album in Immich, and it appears on the TV.' },
           { title: 'Posters of its own', text: 'Drawn from video frames in nine styles, faces kept in view.' },
-          { title: 'Photo slideshows', text: 'One video a year, with music, photos changing on the beat.' },
+          { title: 'Photo slideshows', text: 'The best photos of each year set to music: they change along with it, tilted horizons are levelled.' },
           { title: 'People from Immich', text: 'Faces and names, kept apart from your film library.' },
         ],
         imageAlt: 'One album drawn in each of the nine picture styles',
@@ -65,11 +67,11 @@ export const en: Strings = {
     items: [
       {
         title: 'Local first',
-        text: 'Everything runs on your hardware. Anything that would send a photo out runs only when you ask.',
+        text: 'The neural networks run on your own computers, and your photos are never sent to outside services.',
       },
       {
         title: 'You stay in charge',
-        text: 'Nothing is written to Immich until you confirm it, and every change can be undone.',
+        text: 'No location is written to Immich until you confirm it, and every location written can be undone.',
       },
       {
         title: 'No copies',

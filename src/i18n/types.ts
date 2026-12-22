@@ -1,4 +1,3 @@
-import type { ProjectId } from '../data/projects';
 import type { WalletId } from '../data/wallets';
 
 export const locales = ['en', 'de', 'fr', 'it', 'ru'] as const;
@@ -6,15 +5,16 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
 type Four<T> = readonly [T, T, T, T];
+type Six<T> = readonly [T, T, T, T, T, T];
 
 export interface Feature {
   title: string;
   text: string;
 }
 
-export interface ProjectStrings {
+export interface ProjectStrings<Features extends readonly Feature[]> {
   tagline: string;
-  features: Four<Feature>;
+  features: Features;
   imageAlt: string;
   heroImageAlt: string;
 }
@@ -48,7 +48,10 @@ export interface Strings {
     latestRelease: string;
     viewOnGithub: string;
     install: string;
-    items: Record<ProjectId, ProjectStrings>;
+    items: {
+      steward: ProjectStrings<Six<Feature>>;
+      showrunner: ProjectStrings<Four<Feature>>;
+    };
   };
   principles: {
     title: string;

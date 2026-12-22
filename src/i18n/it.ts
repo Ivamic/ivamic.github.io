@@ -22,28 +22,30 @@ export const it: Strings = {
   hero: {
     eyebrow: 'Open source · Self-hosted · Per Immich',
     title: 'Ogni ricordo al suo posto\u00a0— e a portata di mano.',
-    lead: 'App che affiancano Immich: una rimette le tue foto sulla mappa, l’altra porta i video di casa sulla TV, per tutta la famiglia. Girano sul tuo server — le tue foto non lo lasciano mai.',
+    lead: 'App che affiancano Immich: una rimette le tue foto sulla mappa, l’altra porta i video di casa sulla TV, per tutta la famiglia. Girano sul tuo hardware — le tue foto non vengono mai inviate a servizi esterni.',
     primary: 'Scopri i progetti',
     secondary: 'Segui su GitHub',
   },
   projects: {
     title: 'Progetti',
-    lead: 'Due app indipendenti. Installane una, o entrambe, accanto a Immich con Docker Compose.',
+    lead: 'Due app indipendenti. Installane una, o entrambe, accanto a Immich 3 o 4 con Docker Compose.',
     latestRelease: 'Ultima versione',
     viewOnGithub: 'Vedi su GitHub',
     install: 'Installa',
     items: {
       steward: {
         tagline:
-          'Rimetti sulla mappa le tue foto senza GPS — più indizi indipendenti, una sola mappa, scegli tu.',
+          'Scopri dove sono state scattate le tue foto senza GPS. Steward suggerisce il luogo, tu lo confermi, Immich riceve la posizione.',
         features: [
           { title: 'Vicine nel tempo', text: 'Il tragitto tra le foto scattate poco prima e poco dopo.' },
           { title: 'GeoCLIP', text: 'Geolocalizzazione in tutto il mondo con una rete neurale, su CPU o GPU.' },
           { title: 'Foto simili', text: 'Lo stesso luogo nella tua libreria, da un’altra angolazione o in un’altra stagione.' },
-          { title: 'Confronto dei dettagli', text: 'I suggerimenti confermati erano giusti entro 1 km 95 volte su 100.' },
+          { title: 'Confronto dei dettagli', text: 'Nella libreria di famiglia dell’autore i suggerimenti confermati erano giusti entro 1 km 95 volte su 100.' },
+          { title: 'Tracce GPS (beta)', text: 'Dov’era in quel momento un registratore, un orologio o un telefono: GPX, KML, Google Timeline e altri.' },
+          { title: 'Il Giorno (beta)', text: 'Le foto di tutte le tue fotocamere su una mappa e una scala del tempo, anche se un orologio era sbagliato.' },
         ],
         imageAlt:
-          'GeoCLIP e le vicine nel tempo su un’unica mappa satellitare: un’area, il tragitto tra le foto, una mappa di calore',
+          'Foto simili, GeoCLIP e le vicine nel tempo su un’unica mappa satellitare: delle aree, il tragitto tra le foto, una mappa di calore',
         heroImageAlt:
           'Steward: foto simili dello stesso luogo, confermate dal confronto dei dettagli, su una mappa satellitare',
       },
@@ -53,7 +55,7 @@ export const it: Strings = {
         features: [
           { title: 'Album = serie', text: 'Condividi un album in Immich, e compare sulla TV.' },
           { title: 'Immagini proprie', text: 'Disegnate dai fotogrammi dei video in nove stili, con i volti in vista.' },
-          { title: 'Presentazioni delle foto', text: 'Un video all’anno, con musica, le foto cambiano a tempo.' },
+          { title: 'Presentazioni delle foto', text: 'Le foto migliori di ogni anno in musica: cambiano insieme a lei, gli orizzonti storti vengono raddrizzati.' },
           { title: 'Le persone di Immich', text: 'Volti e nomi, separati dalla tua cineteca.' },
         ],
         imageAlt: 'Un album disegnato in ciascuno dei nove stili',
@@ -66,11 +68,11 @@ export const it: Strings = {
     items: [
       {
         title: 'Prima di tutto in locale',
-        text: 'Tutto gira sul tuo hardware. Ciò che invierebbe una foto all’esterno parte solo quando lo chiedi tu.',
+        text: 'Le reti neurali girano sui tuoi computer e le tue foto non vengono mai inviate a servizi esterni.',
       },
       {
         title: 'Decidi tu',
-        text: 'Nulla viene scritto in Immich finché non confermi, e ogni modifica si può annullare.',
+        text: 'Nessuna posizione viene scritta in Immich finché non la confermi, e ogni posizione scritta si può annullare.',
       },
       {
         title: 'Nessuna copia',
